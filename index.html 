@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10131b">
+<title>NepTok — Nepal's Video Community</title>
+<style>
+:root{--bg:#10131b;--panel:#191f2b;--line:#2a3444;--text:#f5f7fb;--muted:#aab4c4;--mint:#35d6c3;--pink:#ff6385}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
+header{height:64px;position:sticky;top:0;z-index:5;background:#10131bf2;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(16px,calc((100% - 1120px)/2))}
+.brand{font-size:25px;font-weight:900;letter-spacing:-1px}.brand span{color:var(--mint)}.tagline{font-size:12px;color:var(--muted)}
+button{border:0;border-radius:12px;background:var(--mint);color:#071713;padding:11px 15px;font-weight:800;cursor:pointer}
+.layout{max-width:1120px;margin:22px auto;padding:0 16px;display:grid;grid-template-columns:190px minmax(0,620px) 220px;gap:20px}
+.panel,.post,.composer{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
+nav{height:max-content;position:sticky;top:82px}nav a{display:block;padding:12px;color:var(--text);text-decoration:none;border-radius:11px}nav a:first-of-type,nav a:hover{background:#273341;color:var(--mint)}
+h3{margin:0 0 13px}.muted{color:var(--muted);font-size:13px}.composer{margin-bottom:18px}
+input{width:100%;background:#101722;color:white;border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit}
+input[type=file]{font-size:13px}.stack{display:grid;gap:10px;margin-top:12px}
+.post{margin-bottom:18px}.posthead{display:flex;align-items:center;gap:10px;margin-bottom:12px}.avatar{width:40px;height:40px;border-radius:50%;background:#24434a;color:var(--mint);display:grid;place-items:center;font-weight:900}
+.posthead strong{display:block}.media{width:100%;max-height:570px;object-fit:contain;background:#080b10;border-radius:13px}.welcome{min-height:340px;border-radius:13px;background:radial-gradient(circle at 75% 20%,#275b62,#22233e 48%,#101722);display:grid;place-content:center;text-align:center;padding:25px;font-size:25px;font-weight:850}.welcome span{color:var(--mint)}
+.actions{display:flex;gap:20px;margin-top:12px}.actions button{background:transparent;color:#dce5ef;padding:6px 0}.actions button.liked{color:var(--pink)}
+.comments{display:none;margin-top:12px}.comments input{margin-top:8px}.pill{display:inline-block;background:#24333e;color:#a9eee5;border-radius:30px;padding:5px 9px;font-size:12px;margin:3px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:850px){.layout{display:block;max-width:650px}.left,.right{display:none}.tagline{display:none}.post,.composer{margin-bottom:14px}header{padding:0 14px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">Nep<span>Tok</span></div><div class="tagline">Nepal's Video Community 🇳🇵</div></div><button onclick="document.getElementById('videoFile').click()">＋ भिडियो अपलोड</button></header>
+<div class="layout">
+<nav class="panel left"><h3>मेनु</h3><a href="#home">⌂ For You</a><a href="#feed">♡ भिडियोहरू</a><a href="#upload">＋ अपलोड</a><a href="#about">◎ हाम्रोबारे</a><p class="muted">नेपालका सिर्जनाकर्ताका लागि आफ्नै भिडियो समुदाय।</p></nav>
+<main id="home">
+<section class="composer" id="upload"><h3>तपाईंको कथा, तपाईंको भिडियो</h3><input id="caption" placeholder="भिडियोको बारेमा केही लेख्नुहोस्..."><div class="stack"><input id="videoFile" type="file" accept="video/*"><button onclick="publishVideo()">भिडियो पोस्टको Preview</button><small class="muted">यो अहिले परीक्षण संस्करण हो। भिडियो तपाईंको मोबाइल/ब्राउजरमै Preview हुन्छ, अनलाइन अपलोड हुँदैन।</small></div></section>
+<section id="feed"><article class="post"><div class="posthead"><div class="avatar">N</div><div><strong>NepTok Nepal</strong><span class="muted">स्वागत छ · Welcome</span></div></div><div class="welcome">नेपालको आफ्नै<br><span>Video Community</span><br>🇳🇵</div><p>Namaste! NepTok को पहिलो परीक्षण संस्करणमा स्वागत छ। आफ्नो भिडियो छानेर Preview हेर्नुहोस्।</p><div class="actions"><button onclick="likePost(this)">♡ <b>0</b> Like</button><button onclick="toggleComments(this)">💬 Comment</button><button onclick="shareNepTok()">↗ Share</button></div><div class="comments"><input placeholder="कमेन्ट लेखेर Enter थिच्नुहोस्" onkeydown="if(event.key==='Enter') addComment(this)"><div class="commentlist muted"></div></div></article></section>
+</main>
+<aside class="panel right" id="about"><h3>NepTok 🇳🇵</h3><p class="muted">नेपालबाट सुरु भएको नयाँ भिडियो समुदाय।</p><span class="pill">#Nepal</span><span class="pill">#NepTok</span><span class="pill">#Creators</span><hr style="border-color:var(--line);margin:17px 0"><strong>अहिलेको अवस्था</strong><p class="muted">Design prototype — login, permanent uploads र साझा feed अर्को चरणमा जोडिनेछन्।</p></aside>
+</div>
+<footer>NepTok · Share Your World · Built for Nepal 🇳🇵</footer>
+<script>
+function likePost(btn){const liked=btn.dataset.liked==="yes";btn.dataset.liked=liked?"no":"yes";btn.classList.toggle("liked",!liked);btn.innerHTML=(liked?"♡ ":"♥ ")+"<b>"+(Number(btn.querySelector("b")?.textContent||0)+(liked?-1:1))+"</b> Like"}
+function toggleComments(btn){const box=btn.closest(".post").querySelector(".comments");box.style.display=box.style.display==="block"?"none":"block"}
+function addComment(input){if(!input.value.trim())return;const item=document.createElement("p");item.textContent="• "+input.value;input.closest(".comments").querySelector(".commentlist").appendChild(item);input.value=""}
+function shareNepTok(){if(navigator.share){navigator.share({title:"NepTok",text:"NepTok — Nepal's Video Community"}).catch(()=>{})}else{alert("NepTok — Nepal's Video Community")}}
+function publishVideo(){const file=document.getElementById("videoFile").files[0];const caption=document.getElementById("caption").value.trim();if(!file){alert("कृपया पहिले भिडियो छान्नुहोस्।");return}if(!file.type.startsWith("video/")){alert("कृपया भिडियो फाइल छान्नुहोस्।");return}const url=URL.createObjectURL(file);const post=document.createElement("article");post.className="post";const head=document.createElement("div");head.className="posthead";head.innerHTML='<div class="avatar">You</div><div><strong>तपाईं</strong><span class="muted">Local preview · अहिले तपाईंको डिभाइसमा मात्र</span></div>';const video=document.createElement("video");video.className="media";video.controls=true;video.playsInline=true;video.src=url;const text=document.createElement("p");text.textContent=caption;const actions=document.createElement("div");actions.className="actions";actions.innerHTML='<button onclick="likePost(this)">♡ <b>0</b> Like</button><button onclick="toggleComments(this)">💬 Comment</button><button onclick="shareNepTok()">↗ Share</button>';const comments=document.createElement("div");comments.className="comments";comments.innerHTML='<input placeholder="कमेन्ट लेखेर Enter थिच्नुहोस्" onkeydown="if(event.key===\\'Enter\\') addComment(this)"><div class="commentlist muted"></div>';post.append(head,video,text,actions,comments);document.getElementById("feed").prepend(post);document.getElementById("caption").value="";document.getElementById("videoFile").value="";post.scrollIntoView({behavior:"smooth"})}
+</script>
+</body>
+</html>
